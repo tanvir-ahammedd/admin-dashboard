@@ -5,11 +5,11 @@ import { LogOut, ShieldCheck } from 'lucide-react';
 export default function Header() {
   const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
-  const isLoginPage = location.pathname === '/login';
+  const isLoginPage = location.pathname === '/auth/login';
 
   const handleLogout = () => {
     localStorage.removeItem('user');
-    window.location.href = '/login';
+    window.location.href = '/auth/login';
   };
 
   // Detect scroll for sticky background

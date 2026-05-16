@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import AdminDashboard from './pages/AdminDashboard/AdminDashboard';
 import { Login } from './pages/Auth/Login';
+import { ForgotPassword } from './pages/Auth/ForgotPassword';
+import { ResetPassword } from './pages/Auth/ResetPassword';
 import ScrollToTop from './components/layout/ScrollToTop';
 import Header from './components/layout/Header';
 
@@ -11,7 +13,7 @@ const ProtectedRoute = ({ children }) => {
   const user = userStr ? JSON.parse(userStr) : null;
 
   if (!user || user.role !== 'admin') {
-    return <Navigate to="/login" replace />;
+    return <Navigate to="/auth/login" replace />;
   }
 
   return children;
@@ -37,7 +39,9 @@ function App() {
         <main className="flex-grow">
           <Routes>
             {/* Public Auth Routes */}
-            <Route path="/login" element={<Login />} />
+            <Route path="/auth/login" element={<Login />} />
+            <Route path="/auth/forget-password" element={<ForgotPassword />} />
+            <Route path="/auth/reset-password" element={<ResetPassword />} />
             
             {/* Protected Admin Routes */}
             <Route 
@@ -52,13 +56,13 @@ function App() {
             {/* Root Redirects */}
             <Route 
               path="/" 
-              element={<Navigate to={isAuthenticated ? "/admin" : "/login"} replace />} 
+              element={<Navigate to={isAuthenticated ? "/admin" : "/auth/login"} replace />} 
             />
             
             {/* Catch-all */}
             <Route 
               path="*" 
-              element={<Navigate to={isAuthenticated ? "/admin" : "/login"} replace />} 
+              element={<Navigate to={isAuthenticated ? "/admin" : "/auth/login"} replace />} 
             />
           </Routes>
         </main>
@@ -67,4 +71,4 @@ function App() {
   );
 }
 
-export default App;
+export default App;

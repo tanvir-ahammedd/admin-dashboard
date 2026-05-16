@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Lock, Mail, ShieldCheck, ArrowRight, Loader2, Eye, EyeOff } from 'lucide-react';
+import { Lock, Mail, ShieldCheck, ArrowRight, Loader2, Eye, EyeOff, ChevronLeft, CheckCircle2 } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
 import { Card, CardContent } from '../../components/ui/Card';
@@ -47,7 +47,8 @@ export const Login = () => {
 
         <Card className="border-none shadow-2xl rounded-[32px] overflow-hidden bg-white/80 backdrop-blur-xl border border-white/20">
           <CardContent className="p-10 md:p-12">
-            <form onSubmit={handleLogin} className="space-y-6">
+            
+            <form onSubmit={handleLogin} className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
               <div className="space-y-2">
                 <label className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 ml-1">Work Email</label>
                 <div className="relative group">
@@ -68,6 +69,7 @@ export const Login = () => {
                   <label className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">Security Key</label>
                   <button 
                     type="button"
+                    onClick={() => navigate('/auth/forget-password')}
                     className="text-[10px] font-black uppercase tracking-[0.1em] text-accent hover:text-primary-900 transition-colors"
                   >
                     Forgot Password?
@@ -111,11 +113,11 @@ export const Login = () => {
                   )}
                 </Button>
               </div>
-
-              <p className="text-center text-[11px] text-gray-400 font-medium">
-                Protected by Tableli Security Systems. All actions are logged.
-              </p>
             </form>
+
+            <p className="text-center text-[11px] text-gray-400 font-medium mt-8">
+              Protected by Tableli Security Systems. All actions are logged.
+            </p>
           </CardContent>
         </Card>
 
