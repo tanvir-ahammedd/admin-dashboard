@@ -13,12 +13,12 @@ export const ForgotPassword = () => {
   const handleForgotPassword = (e) => {
     e.preventDefault();
     setLoading(true);
-    
+
     // Simulate email sending
     setTimeout(() => {
       setLoading(false);
       setSuccess(true);
-      
+
       // Auto redirect to OTP verification page after 2.5 seconds
       setTimeout(() => {
         navigate('/auth/verify-otp');
@@ -43,11 +43,11 @@ export const ForgotPassword = () => {
 
         <Card className="border-none shadow-2xl rounded-[32px] overflow-hidden bg-white/80 backdrop-blur-xl border border-white/20">
           <CardContent className="p-10 md:p-12">
-            
+
             {!success ? (
               <form onSubmit={handleForgotPassword} className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
                 <div className="space-y-2">
-                  <button 
+                  <button
                     type="button"
                     onClick={() => navigate('/auth/login')}
                     className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 hover:text-primary-900 transition-colors mb-6"
@@ -61,7 +61,7 @@ export const ForgotPassword = () => {
 
                 <div className="space-y-2">
                   <label className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 ml-1">Work Email</label>
-                  <Input 
+                  <Input
                     icon={Mail}
                     type="email"
                     required
@@ -73,8 +73,8 @@ export const ForgotPassword = () => {
                 </div>
 
                 <div className="pt-4">
-                  <Button 
-                    type="submit" 
+                  <Button
+                    type="submit"
                     disabled={loading}
                     className="w-full h-14 bg-primary-900 text-white rounded-2xl font-black uppercase tracking-[0.2em] text-xs hover:bg-primary-800 active:scale-[0.98] transition-all shadow-xl shadow-primary-900/20 group overflow-hidden relative"
                   >
@@ -82,7 +82,7 @@ export const ForgotPassword = () => {
                       Send OTP
                       <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                     </span>
-                    
+
                     {loading && (
                       <div className="absolute inset-0 flex items-center justify-center animate-in slide-in-from-bottom-10">
                         <Loader2 size={24} className="animate-spin" />
@@ -98,12 +98,12 @@ export const ForgotPassword = () => {
                 </div>
                 <h3 className="text-2xl font-serif text-primary-900 mb-2">Check Your Email</h3>
                 <p className="text-sm text-gray-500 mb-8">We've sent a 6-digit security code to your email address. You are being redirected to the verification portal...</p>
-                
+
                 <div className="flex justify-center mb-6">
                   <Loader2 size={24} className="animate-spin text-accent" />
                 </div>
 
-                <Button 
+                <Button
                   onClick={() => navigate('/auth/login')}
                   className="w-full h-14 border-gray-100 text-primary-900 rounded-2xl font-black uppercase tracking-[0.2em] text-xs hover:bg-gray-50 transition-all"
                   variant="outline"

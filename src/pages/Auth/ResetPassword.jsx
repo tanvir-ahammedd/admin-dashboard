@@ -21,14 +21,14 @@ export const ResetPassword = () => {
       alert("Passwords do not match");
       return;
     }
-    
+
     setLoading(true);
-    
+
     // Simulate password update
     setTimeout(() => {
       setLoading(false);
       setSuccess(true);
-      
+
       // Auto redirect to login after 3 seconds
       setTimeout(() => {
         navigate('/auth/login');
@@ -53,7 +53,7 @@ export const ResetPassword = () => {
 
         <Card className="border-none shadow-2xl rounded-[32px] overflow-hidden bg-white/80 backdrop-blur-xl border border-white/20">
           <CardContent className="p-10 md:p-12">
-            
+
             {!success ? (
               <form onSubmit={handleReset} className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
                 <div className="space-y-2">
@@ -64,12 +64,12 @@ export const ResetPassword = () => {
                 <div className="space-y-2">
                   <label className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 ml-1">New Security Key</label>
                   <div className="relative group">
-                    <Input 
+                    <Input
                       icon={Lock}
                       type={showPassword ? "text" : "password"}
                       required
                       value={formData.password}
-                      onChange={(e) => setFormData({...formData, password: e.target.value})}
+                      onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                       placeholder="••••••••"
                       pl="pl-9"
                       iconClassName="left-2.5"
@@ -87,12 +87,12 @@ export const ResetPassword = () => {
 
                 <div className="space-y-2">
                   <label className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 ml-1">Confirm New Key</label>
-                  <Input 
+                  <Input
                     icon={Lock}
                     type="password"
                     required
                     value={formData.confirmPassword}
-                    onChange={(e) => setFormData({...formData, confirmPassword: e.target.value})}
+                    onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
                     placeholder="••••••••"
                     pl="pl-9"
                     iconClassName="left-2.5"
@@ -101,8 +101,8 @@ export const ResetPassword = () => {
                 </div>
 
                 <div className="pt-4">
-                  <Button 
-                    type="submit" 
+                  <Button
+                    type="submit"
                     disabled={loading}
                     className="w-full h-14 bg-primary-900 text-white rounded-2xl font-black uppercase tracking-[0.2em] text-xs hover:bg-primary-800 active:scale-[0.98] transition-all shadow-xl shadow-primary-900/20 group overflow-hidden relative"
                   >
@@ -110,7 +110,7 @@ export const ResetPassword = () => {
                       Update Security Key
                       <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                     </span>
-                    
+
                     {loading && (
                       <div className="absolute inset-0 flex items-center justify-center animate-in slide-in-from-bottom-10">
                         <Loader2 size={24} className="animate-spin" />

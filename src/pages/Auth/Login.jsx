@@ -28,7 +28,7 @@ export const Login = () => {
   const handleLogin = (e) => {
     e.preventDefault();
     setLoading(true);
-    
+
     // Handle Remember Me
     if (rememberMe) {
       localStorage.setItem('rememberedAdminEmail', formData.email);
@@ -38,10 +38,10 @@ export const Login = () => {
 
     // Simulate API call
     setTimeout(() => {
-      localStorage.setItem('user', JSON.stringify({ 
-        name: 'System Admin', 
-        email: formData.email, 
-        role: 'admin' 
+      localStorage.setItem('user', JSON.stringify({
+        name: 'System Admin',
+        email: formData.email,
+        role: 'admin'
       }));
       setLoading(false);
       navigate('/admin');
@@ -65,16 +65,16 @@ export const Login = () => {
 
         <Card className="border-none shadow-2xl rounded-[32px] overflow-hidden bg-white/80 backdrop-blur-xl border border-white/20">
           <CardContent className="p-10 md:p-12">
-            
+
             <form onSubmit={handleLogin} className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
               <div className="space-y-2">
                 <label className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 ml-1">Work Email</label>
-                <Input 
+                <Input
                   icon={Mail}
                   type="email"
                   required
                   value={formData.email}
-                  onChange={(e) => setFormData({...formData, email: e.target.value})}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   placeholder="admin@tableli.com"
                   pl="pl-9"
                   iconClassName="left-2.5"
@@ -85,7 +85,7 @@ export const Login = () => {
               <div className="space-y-2">
                 <div className="flex items-center justify-between ml-1">
                   <label className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">Security Key</label>
-                  <button 
+                  <button
                     type="button"
                     onClick={() => navigate('/auth/forget-password')}
                     className="text-[10px] font-black uppercase tracking-[0.1em] text-accent hover:text-primary-900 transition-colors"
@@ -94,12 +94,12 @@ export const Login = () => {
                   </button>
                 </div>
                 <div className="relative group">
-                  <Input 
+                  <Input
                     icon={Lock}
                     type={showPassword ? "text" : "password"}
                     required
                     value={formData.password}
-                    onChange={(e) => setFormData({...formData, password: e.target.value})}
+                    onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                     placeholder="••••••••"
                     pl="pl-9"
                     iconClassName="left-2.5"
@@ -116,7 +116,7 @@ export const Login = () => {
               </div>
 
               <div className="flex items-center justify-between ml-1">
-                <Checkbox 
+                <Checkbox
                   label="Remember this device"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
@@ -124,8 +124,8 @@ export const Login = () => {
               </div>
 
               <div className="pt-2">
-                <Button 
-                  type="submit" 
+                <Button
+                  type="submit"
                   disabled={loading}
                   className="w-full h-14 bg-primary-900 text-white rounded-2xl font-black uppercase tracking-[0.2em] text-xs hover:bg-primary-800 active:scale-[0.98] transition-all shadow-xl shadow-primary-900/20 group overflow-hidden relative"
                 >
@@ -133,7 +133,7 @@ export const Login = () => {
                     Unlock Dashboard
                     <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                   </span>
-                  
+
                   {loading && (
                     <div className="absolute inset-0 flex items-center justify-center animate-in slide-in-from-bottom-10">
                       <Loader2 size={24} className="animate-spin" />

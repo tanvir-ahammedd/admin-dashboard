@@ -74,7 +74,7 @@ export const OTPVerification = () => {
           <CardContent className="p-10 md:p-12">
             <form onSubmit={handleVerify} className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
               <div className="space-y-2">
-                <button 
+                <button
                   type="button"
                   onClick={() => navigate('/auth/forget-password')}
                   className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 hover:text-primary-900 transition-colors mb-6"
@@ -103,8 +103,8 @@ export const OTPVerification = () => {
               </div>
 
               <div className="flex flex-col items-center gap-4">
-                <Button 
-                  type="submit" 
+                <Button
+                  type="submit"
                   disabled={loading || otp.join('').length < 6}
                   className="w-full h-14 bg-primary-900 text-white rounded-2xl font-black uppercase tracking-[0.2em] text-xs hover:bg-primary-800 active:scale-[0.98] transition-all shadow-xl shadow-primary-900/20 group overflow-hidden relative"
                 >
@@ -112,7 +112,7 @@ export const OTPVerification = () => {
                     Verify Security Code
                     <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                   </span>
-                  
+
                   {loading && (
                     <div className="absolute inset-0 flex items-center justify-center animate-in slide-in-from-bottom-10">
                       <Loader2 size={24} className="animate-spin" />
