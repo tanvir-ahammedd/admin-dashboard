@@ -5,7 +5,7 @@ import { LogOut, ShieldCheck } from 'lucide-react';
 export default function Header() {
   const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
-  const isLoginPage = location.pathname === '/auth/login';
+  const isAuthPage = location.pathname.startsWith('/auth');
 
   const handleLogout = () => {
     localStorage.removeItem('user');
@@ -19,7 +19,7 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  if (isLoginPage) return null;
+  if (isAuthPage) return null;
 
   return (
     <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${

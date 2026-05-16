@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import AdminDashboard from './pages/AdminDashboard/AdminDashboard';
 import { Login } from './pages/Auth/Login';
 import { ForgotPassword } from './pages/Auth/ForgotPassword';
+import { OTPVerification } from './pages/Auth/OTPVerification';
 import { ResetPassword } from './pages/Auth/ResetPassword';
 import ScrollToTop from './components/layout/ScrollToTop';
 import Header from './components/layout/Header';
@@ -41,6 +42,7 @@ function App() {
             {/* Public Auth Routes */}
             <Route path="/auth/login" element={<Login />} />
             <Route path="/auth/forget-password" element={<ForgotPassword />} />
+            <Route path="/auth/verify-otp" element={<OTPVerification />} />
             <Route path="/auth/reset-password" element={<ResetPassword />} />
             
             {/* Protected Admin Routes */}

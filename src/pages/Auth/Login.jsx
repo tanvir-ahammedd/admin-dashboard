@@ -1,23 +1,41 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Lock, Mail, ShieldCheck, ArrowRight, Loader2, Eye, EyeOff, ChevronLeft, CheckCircle2 } from 'lucide-react';
+import { Lock, Mail, ShieldCheck, ArrowRight, Loader2, Eye, EyeOff } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
+import { Checkbox } from '../../components/ui/Checkbox';
 import { Card, CardContent } from '../../components/ui/Card';
 
 export const Login = () => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false);
   const [formData, setFormData] = useState({
     email: 'admin@tableli.com',
     password: 'password123'
   });
 
+  // Load remembered email on mount
+  useEffect(() => {
+    const rememberedEmail = localStorage.getItem('rememberedAdminEmail');
+    if (rememberedEmail) {
+      setFormData(prev => ({ ...prev, email: rememberedEmail }));
+      setRememberMe(true);
+    }
+  }, []);
+
   const handleLogin = (e) => {
     e.preventDefault();
     setLoading(true);
     
+    // Handle Remember Me
+    if (rememberMe) {
+      localStorage.setItem('rememberedAdminEmail', formData.email);
+    } else {
+      localStorage.removeItem('rememberedAdminEmail');
+    }
+
     // Simulate API call
     setTimeout(() => {
       localStorage.setItem('user', JSON.stringify({ 
@@ -51,17 +69,17 @@ export const Login = () => {
             <form onSubmit={handleLogin} className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
               <div className="space-y-2">
                 <label className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 ml-1">Work Email</label>
-                <div className="relative group">
-                  <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-accent transition-colors" size={18} />
-                  <Input 
-                    type="email"
-                    required
-                    value={formData.email}
-                    onChange={(e) => setFormData({...formData, email: e.target.value})}
-                    placeholder="admin@tableli.com"
-                    className="pl-12 bg-gray-50/50 border-gray-100 focus:bg-white focus:ring-4 focus:ring-primary-900/5 rounded-2xl h-14 font-medium transition-all"
-                  />
-                </div>
+                <Input 
+                  icon={Mail}
+                  type="email"
+                  required
+                  value={formData.email}
+                  onChange={(e) => setFormData({...formData, email: e.target.value})}
+                  placeholder="admin@tableli.com"
+                  pl="pl-9"
+                  iconClassName="left-2.5"
+                  className="bg-gray-50/50 border-gray-100 focus:bg-white focus:ring-4 focus:ring-primary-900/5 rounded-2xl h-14 font-medium transition-all"
+                />
               </div>
 
               <div className="space-y-2">
@@ -76,26 +94,36 @@ export const Login = () => {
                   </button>
                 </div>
                 <div className="relative group">
-                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-accent transition-colors" size={18} />
                   <Input 
+                    icon={Lock}
                     type={showPassword ? "text" : "password"}
                     required
                     value={formData.password}
                     onChange={(e) => setFormData({...formData, password: e.target.value})}
                     placeholder="••••••••"
-                    className="pl-12 pr-12 bg-gray-50/50 border-gray-100 focus:bg-white focus:ring-4 focus:ring-primary-900/5 rounded-2xl h-14 font-medium transition-all"
+                    pl="pl-9"
+                    iconClassName="left-2.5"
+                    className="pr-12 bg-gray-50/50 border-gray-100 focus:bg-white focus:ring-4 focus:ring-primary-900/5 rounded-2xl h-14 font-medium transition-all"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-accent transition-colors focus:outline-none"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-accent transition-colors focus:outline-none z-10"
                   >
                     {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
                 </div>
               </div>
 
-              <div className="pt-4">
+              <div className="flex items-center justify-between ml-1">
+                <Checkbox 
+                  label="Remember this device"
+                  checked={rememberMe}
+                  onChange={(e) => setRememberMe(e.target.checked)}
+                />
+              </div>
+
+              <div className="pt-2">
                 <Button 
                   type="submit" 
                   disabled={loading}

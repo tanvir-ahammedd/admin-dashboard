@@ -4,8 +4,8 @@ import { cn } from '../../utils/cn';
 const Checkbox = React.forwardRef(({ className, label, error, ...props }, ref) => {
   return (
     <div className="flex flex-col gap-1">
-      <label className="flex items-start gap-3 cursor-pointer group">
-        <div className="relative flex items-center justify-center mt-0.5">
+      <label className="flex items-center gap-3 cursor-pointer group">
+        <div className="relative flex items-center justify-center">
           <input
             type="checkbox"
             ref={ref}
@@ -13,7 +13,7 @@ const Checkbox = React.forwardRef(({ className, label, error, ...props }, ref) =
             {...props}
           />
           <div className={cn(
-            "h-5 w-5 rounded-full border border-gray-300 bg-white transition-all duration-150 ease-in-out",
+            "h-5 w-5 rounded-md border border-gray-300 bg-white transition-all duration-150 ease-in-out",
             "peer-checked:bg-primary-900 peer-checked:border-primary-900 peer-focus:ring-2 peer-focus:ring-primary-900/20",
             "group-hover:border-primary-900",
             error && "border-red-500"

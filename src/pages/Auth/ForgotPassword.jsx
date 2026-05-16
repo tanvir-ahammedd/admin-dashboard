@@ -19,9 +19,9 @@ export const ForgotPassword = () => {
       setLoading(false);
       setSuccess(true);
       
-      // Auto redirect to reset password page after 2.5 seconds
+      // Auto redirect to OTP verification page after 2.5 seconds
       setTimeout(() => {
-        navigate('/auth/reset-password');
+        navigate('/auth/verify-otp');
       }, 2500);
     }, 1500);
   };
@@ -61,15 +61,15 @@ export const ForgotPassword = () => {
 
                 <div className="space-y-2">
                   <label className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 ml-1">Work Email</label>
-                  <div className="relative group">
-                    <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-accent transition-colors" size={18} />
-                    <Input 
-                      type="email"
-                      required
-                      placeholder="admin@tableli.com"
-                      className="pl-12 bg-gray-50/50 border-gray-100 focus:bg-white focus:ring-4 focus:ring-primary-900/5 rounded-2xl h-14 font-medium transition-all"
-                    />
-                  </div>
+                  <Input 
+                    icon={Mail}
+                    type="email"
+                    required
+                    placeholder="admin@tableli.com"
+                    pl="pl-9"
+                    iconClassName="left-2.5"
+                    className="bg-gray-50/50 border-gray-100 focus:bg-white focus:ring-4 focus:ring-primary-900/5 rounded-2xl h-14 font-medium transition-all"
+                  />
                 </div>
 
                 <div className="pt-4">
@@ -79,7 +79,7 @@ export const ForgotPassword = () => {
                     className="w-full h-14 bg-primary-900 text-white rounded-2xl font-black uppercase tracking-[0.2em] text-xs hover:bg-primary-800 active:scale-[0.98] transition-all shadow-xl shadow-primary-900/20 group overflow-hidden relative"
                   >
                     <span className={`flex items-center justify-center gap-3 transition-transform duration-300 ${loading ? '-translate-y-10' : ''}`}>
-                      Send Reset Link
+                      Send OTP
                       <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                     </span>
                     
@@ -97,7 +97,7 @@ export const ForgotPassword = () => {
                   <CheckCircle2 size={32} />
                 </div>
                 <h3 className="text-2xl font-serif text-primary-900 mb-2">Check Your Email</h3>
-                <p className="text-sm text-gray-500 mb-8">We've sent a secure reset link to your email address. You are being redirected to the reset portal...</p>
+                <p className="text-sm text-gray-500 mb-8">We've sent a 6-digit security code to your email address. You are being redirected to the verification portal...</p>
                 
                 <div className="flex justify-center mb-6">
                   <Loader2 size={24} className="animate-spin text-accent" />
