@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Lock, Mail, ShieldCheck, ArrowRight, Loader2 } from 'lucide-react';
+import { Lock, Mail, ShieldCheck, ArrowRight, Loader2, Eye, EyeOff } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
 import { Card, CardContent } from '../../components/ui/Card';
@@ -8,6 +8,7 @@ import { Card, CardContent } from '../../components/ui/Card';
 export const Login = () => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({
     email: 'admin@tableli.com',
     password: 'password123'
@@ -63,17 +64,32 @@ export const Login = () => {
               </div>
 
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 ml-1">Security Key</label>
+                <div className="flex items-center justify-between ml-1">
+                  <label className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">Security Key</label>
+                  <button 
+                    type="button"
+                    className="text-[10px] font-black uppercase tracking-[0.1em] text-accent hover:text-primary-900 transition-colors"
+                  >
+                    Forgot Password?
+                  </button>
+                </div>
                 <div className="relative group">
                   <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-accent transition-colors" size={18} />
                   <Input 
-                    type="password"
+                    type={showPassword ? "text" : "password"}
                     required
                     value={formData.password}
                     onChange={(e) => setFormData({...formData, password: e.target.value})}
                     placeholder="••••••••"
-                    className="pl-12 bg-gray-50/50 border-gray-100 focus:bg-white focus:ring-4 focus:ring-primary-900/5 rounded-2xl h-14 font-medium transition-all"
+                    className="pl-12 pr-12 bg-gray-50/50 border-gray-100 focus:bg-white focus:ring-4 focus:ring-primary-900/5 rounded-2xl h-14 font-medium transition-all"
                   />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-accent transition-colors focus:outline-none"
+                  >
+                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                  </button>
                 </div>
               </div>
 
